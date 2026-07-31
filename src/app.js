@@ -21,7 +21,8 @@ app.get("/notes", (req, res) => {
 
 app.patch("/notes/:idx", (req, res) => {
   const idx = req.params.idx;
-  
+  const {title ,description} = req.body;
+  notes[idx] = {title, description};
   res.status(200).json({
     message: "Note updated successfully",
   });
