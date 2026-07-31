@@ -1,48 +1,64 @@
 const express = require("express");
+const noteModel = require("./models/note.model");
 const app = express();
 
 app.use(express.json());
 
-const notes = [];
+/**
+ * CRUD OPERATIONS
+ * POST "/notes" to create a note
+ * GET "/notes" to fetch the notes
+ * PATCH "/notes/:idx" to update a note
+ * DELETE "/notes/:idx" to delete a note */
 
-app.post("/notes", (req, res) => {
-  notes.push(req.body);
+app.post("/notes", async (req, res) => {
+  const data = req.body;
+  await noteModel.create({
+    title: data.title,
+    description: data.description,
+  });
   res.status(201).json({
     message: "Note created successfully",
   });
 });
 
-app.get("/notes", (req, res) => {
+app.get("/notes", async (req, res) => {
+  const notes = await noteModel.find();
   res.status(200).json({
     notes: notes,
     message: "Notes fetched successfully",
   });
 });
 
-app.patch("/notes/:idx", (req, res) => {
-  const idx = req.params.idx;
-  const {title ,description} = req.body;
-  notes[idx] = {title, description};
+app.patch("/notes/:id", async (req, res) => {
+  const id = req.params.id;
+  const { title, description } = req.body;
+  await noteModel.findOneAndUpdate(
+    { _id: id },
+    { title: title, description: description },
+  );
   res.status(200).json({
     message: "Note updated successfully",
   });
 });
 
-/** 
+/**
  * delete /notes/1
- * const idx = req.param.idx 
+ * const idx = req.param.idx
  * delete notes[idx]
  * res.status(200) for successfull
  */
 
+app.delete("/notes/:id", async (req, res) => {
+  const id = req.params.id;
 
-app.delete("/notes/:idx", (req, res) => {
-  const idx = req.params.idx;
+  await noteModel.findOneAndDelete({
+    _id: id,
+  });
 
-  delete notes[idx];
   res.status(200).json({
     message: "Note deleted successfully",
-  })
+  });
 });
 
 module.exports = app;
