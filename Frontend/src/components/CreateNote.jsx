@@ -7,15 +7,15 @@ const CreateNote = ({
   updateNote,
   editingId,
 }) => {
-
-  const submithandler=(e)=>{
+  const submithandler = (e) => {
     e.preventDefault();
     if (editingId) {
       updateNote();
     } else {
       createNote();
     }
-  }
+  };
+
   return (
     <div className="min-h-16 lg:w-2/3 w-80 flex flex-col lg:flex-row items-center justify-center p-2">
       <form onSubmit={submithandler}>
@@ -34,7 +34,6 @@ const CreateNote = ({
           placeholder="Description"
         />
         <button
-          onClick={editingId ? updateNote : createNote}
           className="h-12 lg:w-24 w-80 m-2 text-center bg-blue-900 rounded-full"
           type="submit"
         >

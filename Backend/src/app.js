@@ -1,7 +1,9 @@
 const express = require("express");
 const noteModel = require("./models/note.model");
 const app = express();
+const cors = require("cors");
 
+app.use(cors());
 app.use(express.json());
 
 /**
@@ -13,12 +15,13 @@ app.use(express.json());
 
 app.post("/notes", async (req, res) => {
   const data = req.body;
-  await noteModel.create({
+  const note = await noteModel.create({
     title: data.title,
     description: data.description,
   });
   res.status(201).json({
     message: "Note created successfully",
+    note,
   });
 });
 
@@ -33,11 +36,13 @@ app.get("/notes", async (req, res) => {
 app.patch("/notes/:id", async (req, res) => {
   const id = req.params.id;
   const { title, description } = req.body;
-  await noteModel.findOneAndUpdate(
+  const updatedNote = await noteModel.findOneAndUpdate(
     { _id: id },
-    { title: title, description: description },
+    { title, description },
+    {new: true},
   );
   res.status(200).json({
+    updatedNote,
     message: "Note updated successfully",
   });
 });

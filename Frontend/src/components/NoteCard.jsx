@@ -13,7 +13,7 @@ const NoteCard = ({ note, deleteNote, editNote }) => {
           </button>
           <button
             onClick={() => {
-              deleteNote(note.id);
+              deleteNote(note._id);
             }}
             className="h-12  rounded-2xl  bg-red-500 px-4 py-2"
           >

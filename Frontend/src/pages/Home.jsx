@@ -1,51 +1,74 @@
 import Notes from "../components/Notes";
 import SearchBar from "../components/SearchBar";
 import CreateNote from "../components/CreateNote";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import API from "../services/api";
 
 const Home = () => {
-  const deleteNote = (id) => {
-    setNotes(notes.filter((note) => note.id !== id));
-  };
-
   const [notes, setNotes] = useState([]);
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [editingId, setEditingId] = useState(null);
 
+  // GET Notes
+
+  const fetchNotes = async () => {
+    try {
+      const response = await API.get("/notes");
+      setNotes(response.data.notes);
+    } catch (error) {
+      console.error("Error fetching notes:", error);
+    }
+  };
+  useEffect(() => {
+    fetchNotes();
+  }, []);
+
   // Create Note
 
-  const createNote = () => {
-    if (!title.trim() || !description.trim()) return;
-    const newNote = {
-      id: notes.length + 1,
-      title,
-      description,
-    };
-
-    setNotes([...notes, newNote]);
-    setTitle("");
-    setDescription("");
+  const createNote = async () => {
+    try {
+      await API.post("/notes", { title, description });
+      fetchNotes();
+      setTitle("");
+      setDescription("");
+    } catch (error) {
+      console.error("Error creating note:", error);
+    }
   };
+
 
   // Edit Note
   const editNote = (note) => {
     setTitle(note.title);
     setDescription(note.description);
-    setEditingId(note.id);
+    setEditingId(note._id);
   };
 
   // update Note
-  const updateNote = () => {
-    const updatedNotes = notes.map((note) =>
-      note.id === editingId ? { ...note, title, description } : note,
-    );
-    setNotes(updatedNotes);
-    setTitle("");
-    setDescription("");
-    setEditingId(null);
+  const updateNote = async () => {
+    try {
+      await API.patch(`/notes/${editingId}`, { title, description });
+      fetchNotes();
+      setTitle("");
+      setDescription("");
+      setEditingId(null);
+    } catch (error) {
+      console.error("Error updating note:", error);
+    }
   };
+
+  // delete Note
+  const deleteNote = async (id) => {
+    try {
+      await API.delete(`/notes/${id}`);
+      fetchNotes();
+    } catch (error) {
+      console.error("Error deleting note:", error);
+    }
+  };
+
 
   // Search Note
   const [search, setSearch] = useState("");
@@ -63,8 +86,8 @@ const Home = () => {
         <SearchBar search={search} setSearch={setSearch} />
         <CreateNote
           title={title}
-          setTitle={setTitle}
           description={description}
+          setTitle={setTitle}
           setDescription={setDescription}
           createNote={createNote}
           updateNote={updateNote}
