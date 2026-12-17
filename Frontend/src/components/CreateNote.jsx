@@ -34,7 +34,7 @@ const CreateNote = ({
           placeholder="Description"
         />
         <button
-          className="h-12 lg:w-24 w-80 m-2 text-center bg-blue-900 rounded-full"
+          className="h-12 lg:w-24 w-80 m-2 text-center bg-blue-900 rounded-full hover:bg-blue-700"
           type="submit"
         >
           {editingId ? "Update" : "Create"}
