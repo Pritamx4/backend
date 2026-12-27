@@ -1,94 +1,172 @@
-# Notes App (Backend + Frontend)
+# CloudNotes
 
-A simple notes application with separate `Backend` and `Frontend` folders.
+CloudNotes is a full-stack notes application for creating, searching, editing, and deleting notes.
 
-## Repository structure
+The frontend is built with React and Vite, while the backend uses Express and MongoDB through Mongoose.
 
-- `Backend`: Node/Express API using Mongoose for MongoDB. See [Backend/package.json](Backend/package.json#L1).
-- `Frontend`: React + Vite single-page app. See [Frontend/package.json](Frontend/package.json#L1).
+## Features
+
+- Create notes with a title and description
+- View all saved notes
+- Search notes by title or description
+- Edit existing notes
+- Delete notes
+
+## Tech Stack
+
+### Frontend
+
+- React 19
+- Vite 8
+- React Router
+- Axios
+- Tailwind CSS 4
+
+### Backend
+
+- Node.js
+- Express 5
+- Mongoose
+- MongoDB
+- CORS
+- dotenv
+
+## Project Structure
+
+```text
+CloudNotes/
+├── Backend/
+│   ├── src/
+│   │   ├── db/
+│   │   │   └── db.js
+│   │   ├── models/
+│   │   │   └── note.model.js
+│   │   └── app.js
+│   ├── server.js
+│   └── package.json
+└── Frontend/
+    ├── src/
+    │   ├── components/
+    │   ├── pages/
+    │   ├── services/
+    │   └── App.jsx
+    └── package.json
+```
 
 ## Prerequisites
 
-- Node.js (v16+ recommended)
+- Node.js 18 or newer
 - npm
-- MongoDB (local or Atlas)
+- A MongoDB database (local or MongoDB Atlas)
 
-## Backend — setup & run
+## Backend Setup
 
-1. Install dependencies
+1. Navigate to the backend directory:
+
+   ```bash
+   cd Backend
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Create a `.env` file in `Backend/`:
+
+   ```env
+   MONGODB_URI=your_mongodb_connection_string
+   ```
+
+   The MongoDB URI is required by [db.js](Backend/src/db/db.js).
+
+4. Start the backend:
+
+   ```bash
+   npm start
+   ```
+
+   For development with automatic restarts:
+
+   ```bash
+   npm run dev
+   ```
+
+The API currently runs at `http://localhost:3000`.
+
+## Frontend Setup
+
+1. Open a new terminal and navigate to the frontend directory:
+
+   ```bash
+   cd Frontend
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the Vite development server:
+
+   ```bash
+   npm run dev
+   ```
+
+The frontend normally runs at `http://localhost:5173`.
+
+The API base URL is configured in [api.js](Frontend/src/services/api.js) and points to `http://localhost:3000/`.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `POST` | `/notes` | Create a note |
+| `GET` | `/notes` | Fetch all notes |
+| `PATCH` | `/notes/:id` | Update a note by MongoDB `_id` |
+| `DELETE` | `/notes/:id` | Delete a note by MongoDB `_id` |
+
+### Create or update a note
+
+```json
+{
+  "title": "My note",
+  "description": "Note details"
+}
+```
+
+## Available Scripts
+
+### Backend
+
+| Command | Description |
+| --- | --- |
+| `npm start` | Start the backend server |
+| `npm run dev` | Start the server with Nodemon |
+
+### Frontend
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
+
+## Running the Application
+
+Start MongoDB and run the backend first:
 
 ```bash
 cd Backend
-npm install
+npm start
 ```
 
-2. Configure environment
-
-Create a `.env` file in `Backend/` and add at least:
-
-```
-MONGODB_URI=<your-mongo-connection-string>
-PORT=3000
-```
-
-The backend uses `dotenv` and `mongoose` (see [Backend/package.json](Backend/package.json#L1)).
-
-3. Start the server
-
-```bash
-node server.js
-# or for auto-reload during development:
-npx nodemon server.js
-```
-
-If you prefer, add a `start` script to `Backend/package.json`.
-
-Key backend files:
-
-- [Backend/server.js](Backend/server.js#L1)
-- [Backend/src/app.js](Backend/src/app.js#L1)
-- [Backend/src/models/note.model.js](Backend/src/models/note.model.js#L1)
-
-## Frontend — setup & run
-
-1. Install dependencies
+Then start the frontend in another terminal:
 
 ```bash
 cd Frontend
-npm install
-```
-
-2. Development server
-
-```bash
 npm run dev
 ```
-
-Build for production
-
-```bash
-npm run build
-npm run preview
-```
-
-The frontend uses Vite and React. Update the API base URL in [Frontend/src/services/api.js](Frontend/src/services/api.js#L1) if needed.
-
-Linting
-
-```bash
-npm run lint
-```
-
-## Notes & next steps
-
-- Add a `start` script to `Backend/package.json` for convenience.
-- Add tests and CI configuration for both projects.
-- Add a short CONTRIBUTING.md and LICENSE if you plan to open-source the repo.
-
----
-
-If you want, I can:
-
-- add a `start` script to the backend `package.json` and update docs,
-- create a sample `.env.example`, or
-- create a simple Dockerfile for the backend — tell me which.
